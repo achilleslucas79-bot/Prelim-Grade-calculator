@@ -1,0 +1,173 @@
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: 'Inter', sans-serif;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        background: #0f172a;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #e5e7eb;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 520px;
+        background: #020617;
+        padding: 32px;
+        border-radius: 16px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    h1 {
+        text-align: center;
+        color: #f87171;
+        margin-bottom: 10px;
+    }
+
+    .pledge {
+        text-align: center;
+        font-size: 14px;
+        color: #cbd5f5;
+        margin-bottom: 25px;
+    }
+
+    h3 {
+        margin: 24px 0 12px;
+        font-size: 16px;
+        color: #93c5fd;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: 1fr 80px;
+        gap: 12px 10px;
+        align-items: center;
+    }
+
+    label {
+        font-size: 14px;
+    }
+
+    input {
+        padding: 6px;
+        border-radius: 8px;
+        border: none;
+        background: #1e293b;
+        color: #fff;
+        text-align: center;
+    }
+
+    input:focus {
+        outline: 2px solid #60a5fa;
+    }
+
+    .buttons {
+        display: flex;
+        gap: 12px;
+        margin-top: 28px;
+    }
+
+    button {
+        flex: 1;
+        padding: 12px;
+        font-size: 15px;
+        font-weight: 600;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+    }
+
+    .compute {
+        background: #22c55e;
+        color: #022c22;
+    }
+
+    .reset {
+        background: #ef4444;
+        color: white;
+    }
+
+    #result {
+        margin-top: 25px;
+        text-align: center;
+        font-size: 22px;
+        font-weight: 700;
+        color: #f87171;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Prelim Grade Calculator</h1>
+    <p class="pledge">
+        <b>Honor Pledge:</b> I pledge my honor that I have not given nor received any unauthorized assistance in this work.
+    </p>
+
+    <form>
+        <h3>Quizzes</h3>
+        <div class="grid">
+            <label>Quiz 1</label><input type="number" id="q1" required>
+            <label>Quiz 2</label><input type="number" id="q2" required>
+            <label>Quiz 3</label><input type="number" id="q3" required>
+        </div>
+
+        <h3>Laboratory Activities</h3>
+        <div class="grid">
+            <label>Lab Activity 1</label><input type="number" id="l1" required>
+            <label>Lab Activity 2</label><input type="number" id="l2" required>
+            <label>Lab Activity 3</label><input type="number" id="l3" required>
+        </div>
+
+        <h3>Assignments</h3>
+        <div class="grid">
+            <label>Assignment 1</label><input type="number" id="a1" required>
+            <label>Assignment 2</label><input type="number" id="a2" required>
+        </div>
+
+        <h3>Prelim Exam</h3>
+        <div class="grid">
+            <label>Prelim Exam</label><input type="number" id="pe" required>
+        </div>
+
+        <div class="buttons">
+            <button type="button" class="compute" onclick="computePrelim()">Compute</button>
+            <button type="reset" class="reset">Reset</button>
+        </div>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function computePrelim() {
+    let q1 = +document.getElementById('q1').value;
+    let q2 = +document.getElementById('q2').value;
+    let q3 = +document.getElementById('q3').value;
+    let l1 = +document.getElementById('l1').value;
+    let l2 = +document.getElementById('l2').value;
+    let l3 = +document.getElementById('l3').value;
+    let a1 = +document.getElementById('a1').value;
+    let a2 = +document.getElementById('a2').value;
+    let pe = +document.getElementById('pe').value;
+
+    let quizAvg = (q1 + q2 + q3) / 3;
+    let labAvg = (l1 + l2 + l3) / 3;
+    let assignAvg = (a1 + a2) / 2;
+
+    let CS = (quizAvg * 0.60) + (assignAvg * 0.20) + (labAvg * 0.20);
+    let PG = (CS * 0.50) + (pe * 0.50);
+
+    document.getElementById('result').textContent =
+        "Your Prelim Grade is: " + PG.toFixed(1);
+}
+</script>
+
+</body>
+</html>
